@@ -33,15 +33,24 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
-    // 2. Manual arrow toggle for Work Experience rows (keeps text selectable/copyable)
+    // 2. Click anywhere on Work Experience container to toggle (ignores text selection so you can still copy)
     const experienceRows = document.querySelectorAll('.row-card.expandable');
     experienceRows.forEach((row) => {
         const btn = row.querySelector('.chevron-btn');
-        if (!btn) return;
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
+        const toggle = () => {
             const isOpen = row.classList.toggle('open');
-            btn.setAttribute('aria-expanded', String(isOpen));
+            if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+        };
+
+        row.addEventListener('click', (e) => {
+            if (e.target.closest('.chevron-btn')) {
+                toggle();
+                return;
+            }
+            if (window.getSelection && window.getSelection().toString().trim().length > 0) {
+                return;
+            }
+            toggle();
         });
     });
 

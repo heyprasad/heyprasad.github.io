@@ -214,6 +214,10 @@ a {
     user-select: text;
 }
 
+.row-card.expandable {
+    cursor: pointer;
+}
+
 .row-card.expandable:hover {
     background-color: var(--surface-subtle);
 }

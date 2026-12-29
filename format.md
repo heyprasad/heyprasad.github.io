@@ -69,7 +69,7 @@ portfolio/
 1. **Top Scroll Progress Bar**: Gradient progress indicator synced to scroll position.
 2. **Hero**: Two-column flex header — bold name + subtitle on the left, `110px` circular clickable profile avatar on the right (opens a frosted-backdrop full-size lightbox modal with `Esc` and click-outside dismissal).
 3. **About**: Left-aligned `About` heading with punchy, human short paragraphs.
-4. **Work Experience**: Compact horizontal rows with circular monogram avatars, company/role title + chevron, right-aligned date range, and smoothly expandable bullet lists (first role open by default; keyboard accessible via `Enter`/`Space`).
+4. **Work Experience**: Compact horizontal rows with circular monogram avatars, company/role title + invisible borderless down-arrow button (rotates `180deg` when open, no border/outline/hover box), right-aligned date range, and smoothly expandable bullet lists. All rows start **closed by default**; clicking anywhere on an experience container toggles it open/closed while ignoring text drag-selections (`window.getSelection()`) so visitors can freely highlight and copy text without accidentally collapsing the card.
 5. **Education**: Matching row card with circular monogram, institution, degree, and date range.
 6. **Skills**: Centered heading + monospace subtitle + **dual-row infinite monochrome SVG icon marquee** (opposite directions, soft horizontal edge fade masks, pauses on hover) + centered compact pill cloud for additional core competencies.
 7. **My Projects**: Centered high-contrast pill badge (`My Projects`), large bold heading (`Check out my latest work`), short subtitle, and a **2-column card grid** (with a `.project-card-wide` full-width span for an odd 3rd project so the grid stays balanced). Each card contains title, `Impact` + `Tech` bullets, tech stack pills, and icon action buttons (`Live`, `GitHub` / `Source`).
@@ -84,7 +84,7 @@ portfolio/
 
 ### `blog.html`
 - Shares the exact same `styles.css`, `script.js`, top scroll progress bar, and floating bottom dock (with `Blog` marked active).
-- Minimalist top-aligned layout (`max-width: 720px`) with a lowercase `blog` heading and clean stacked entries (title + `YYYY-MM-DD` date underneath, expandable on click to read the post).
+- Minimalist top-aligned layout (`max-width: 720px`) with a lowercase `blog` heading and clean stacked entries (title + `YYYY-MM-DD` date underneath; clicking the entry header expands the post while ignoring text selection so post copy stays selectable).
 
 ---
 
@@ -114,7 +114,7 @@ Create:
 ### Sections on `index.html`
 1. **Hero**: Two-column row with bold `Hi, I'm [First Name]` heading + 1-line role summary on the left, and a `110px` circular profile avatar on the right. Clicking the avatar opens a blurred-backdrop lightbox modal showing the full photo (closable via close button, clicking outside, or `Esc`).
 2. **About**: Left-aligned `About` heading followed by short, lowercase, personal paragraphs in an authentic, non-corporate voice covering how I got into engineering, how I work, my hobbies outside coding ([INSERT HOBBIES]), and what roles I'm open to.
-3. **Work Experience**: Compact rows with circular monogram avatars, bold company/title, subtle chevron indicator, right-aligned date ranges, and expandable bullet details on click (first role open by default, keyboard accessible). Populate strictly from my resume.
+3. **Work Experience**: Compact rows with circular monogram avatars, bold company/title, an invisible borderless down-arrow button (no border, outline, shadow, or hover box; rotates `180deg` when open), right-aligned date ranges, and expandable bullet details. All experience rows must start **closed by default**. Clicking anywhere on an experience container should expand/collapse it, while ignoring drag-selected text (`window.getSelection()`) so visitors can freely select and copy text without closing the card. Populate strictly from my resume.
 4. **Education**: Same clean row card style with circular monogram, institution, degree, and years.
 5. **Skills**: Centered `Skills` heading, monospace `"Technologies I work with"` subtitle, two opposite-direction infinite monochrome SVG icon marquees with soft horizontal edge fade masks (pausing on hover), plus a centered compact pill list of remaining skills from my resume.
 6. **My Projects**: Centered high-contrast black/white pill badge (`My Projects`), bold centered heading (`Check out my latest work`), brief lead sentence, and a 2-column card grid (if there are 3 projects, span the 3rd card across 2 columns on desktop so the grid is balanced). Each project card MUST summarize the project in **2 bullets**:
@@ -132,7 +132,7 @@ Create:
 
 ### Separate `blog.html`
 - Minimalist standalone page sharing the same top scroll progress bar, styles, and floating bottom dock (with `Blog` highlighted active).
-- Left-aligned lowercase `blog` heading and clean vertical list of posts showing title + `YYYY-MM-DD` date, starting with a `Hello World` post that expands cleanly on click.
+- Left-aligned lowercase `blog` heading and clean vertical list of posts showing title + `YYYY-MM-DD` date, starting with a `Hello World` post whose header toggles the body cleanly on click (ignoring text selection so content stays copyable).
 
 ### My Details to Fill In
 - **Name**: [Full Name / First Name]
