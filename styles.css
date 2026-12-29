@@ -268,23 +268,23 @@ a {
     width: 24px;
     height: 24px;
     border: none;
-    border-radius: 6px;
+    outline: none;
+    box-shadow: none;
     background: transparent;
     color: var(--text-muted);
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition: color 0.18s ease;
 }
 
-.chevron-btn:hover {
-    background-color: var(--pill-bg);
+.chevron-btn:hover,
+.chevron-btn:focus,
+.chevron-btn:active {
+    background: transparent;
+    border: none;
+    outline: none;
     color: var(--text);
-}
-
-.chevron-btn:focus-visible {
-    outline: 2px solid var(--accent-link);
-    outline-offset: 2px;
 }
 
 .chevron {
