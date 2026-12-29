@@ -33,16 +33,30 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
-    // 2. Expandable rows (Work Experience & Blog entries)
-    const expandableRows = document.querySelectorAll('.expandable');
-    expandableRows.forEach((row) => {
-        const toggle = () => {
+    // 2. Manual arrow toggle for Work Experience rows (keeps text selectable/copyable)
+    const experienceRows = document.querySelectorAll('.row-card.expandable');
+    experienceRows.forEach((row) => {
+        const btn = row.querySelector('.chevron-btn');
+        if (!btn) return;
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const isOpen = row.classList.toggle('open');
-            row.setAttribute('aria-expanded', String(isOpen));
-        };
+            btn.setAttribute('aria-expanded', String(isOpen));
+        });
+    });
 
-        row.addEventListener('click', toggle);
-        row.addEventListener('keydown', (e) => {
+    // Blog entry toggle (only header toggles so post text stays selectable)
+    const blogEntries = document.querySelectorAll('.blog-entry.expandable');
+    blogEntries.forEach((entry) => {
+        const header = entry.querySelector('.blog-entry-header');
+        if (!header) return;
+        const toggle = () => {
+            if (window.getSelection && window.getSelection().toString()) return;
+            const isOpen = entry.classList.toggle('open');
+            entry.setAttribute('aria-expanded', String(isOpen));
+        };
+        header.addEventListener('click', toggle);
+        entry.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 toggle();

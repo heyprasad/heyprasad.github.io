@@ -211,10 +211,7 @@ a {
     padding: 0.6rem 0.75rem;
     margin: 0 -0.75rem;
     transition: background-color 0.2s ease;
-}
-
-.row-card.expandable {
-    cursor: pointer;
+    user-select: text;
 }
 
 .row-card.expandable:hover {
@@ -264,23 +261,41 @@ a {
     line-height: 1.35;
 }
 
-.chevron {
-    width: 14px;
-    height: 14px;
+.chevron-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
     color: var(--text-muted);
-    opacity: 0.45;
-    transform: translateX(0);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.chevron-btn:hover {
+    background-color: var(--pill-bg);
+    color: var(--text);
+}
+
+.chevron-btn:focus-visible {
+    outline: 2px solid var(--accent-link);
+    outline-offset: 2px;
+}
+
+.chevron {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.22s ease;
     flex-shrink: 0;
 }
 
-.row-card.expandable:hover .chevron,
 .row-card.open .chevron {
-    opacity: 1;
-}
-
-.row-card.open .chevron {
-    transform: rotate(90deg);
+    transform: rotate(180deg);
 }
 
 .row-subtitle {
