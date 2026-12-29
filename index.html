@@ -3,228 +3,476 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prasad Kumbhar | AI/ML Engineer Portfolio">
-    <title>Prasad Kumbhar | AI/ML Engineer</title>
+    <meta name="description" content="Prasad Namdev Kumbhar | AI Engineer building autonomous RAG & agentic systems, LLM evaluation pipelines, and scalable AI infrastructure.">
+    <title>Prasad Kumbhar | AI Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,sans-serif' font-weight='700' font-size='15'%3EPK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
 </head>
 <body>
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <nav class="navbar">
-        <div class="logo">Prasad Kumbhar</div>
-        <div class="nav-links">
-            <a href="#experience" class="nav-link">Experience</a>
-            <a href="#work" class="nav-link">Projects</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#live-projects" class="nav-link">Live</a>
-            <a href="#contact" class="nav-link">Contact</a>
-        </div>
-    </nav>
-
-    <main>
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <h1 class="reveal-text">Intelligence is the<br>ultimate sophistication.</h1>
-                <p class="fade-in-up delay-1">I am an AI/ML Engineer crafting scalable, intelligent systems, RAG pipelines, and agentic architectures. I focus on AIOps and DevOps to productionize, monitor, and operate ML systems.</p>
-                <div class="fade-in-up delay-2">
-                    <a href="#experience" class="btn primary-btn">Explore Profile</a>
-                </div>
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero blur-fade" id="home">
+            <div class="hero-text">
+                <h1>Hi, I'm<br>Prasad</h1>
+                <p class="hero-subtitle">AI Engineer building autonomous RAG &amp; agentic systems, LLM evaluation pipelines, and production AI infrastructure.</p>
             </div>
-            <div class="hero-image-wrapper fade-in delay-3">
-                <img src="assets/profile_prasad.jpeg" alt="Profile Silhouette" class="hero-image">
+            <button type="button" class="hero-avatar-wrap" id="avatarTrigger" aria-label="View profile photo full size">
+                <img src="assets/profile_prasad.jpeg" alt="Prasad Namdev Kumbhar" class="hero-avatar">
+            </button>
+        </section>
+
+        <!-- About -->
+        <section class="section blur-fade" id="about">
+            <h2 class="section-heading">About</h2>
+            <div class="about-body">
+                <p>started early. fell into ML and never looked back.</p>
+                <p>self-taught by breaking things, following sparks, and hyperfocusing at 2am on problems nobody asked me to solve.</p>
+                <p>i build things that make life less annoying. ground-level problems. real friction. actual fixes.</p>
+                <p>ADHD brain. either fully in, or not at all. turns out that's useful in engineering.</p>
+                <p>i work well alone. i work better with the right people.</p>
+                <p>when i'm not coding, i'm exploring planes and military tech, or hanging out with family and friends.</p>
+                <p>the common thread? learn it. break it. leverage it. repeat.</p>
+                <p>ready to ship real things with real teams. open to entry-level roles.</p>
+                <p>this portfolio isn't a resume. it's just me, rendered in HTML.</p>
             </div>
         </section>
 
-        <section class="experience" id="experience">
-            <h2 class="section-title fade-in-up">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item fade-in-up delay-1">
-                    <div class="timeline-meta">Feb 2026 – Apr 2026 | Pune</div>
-                    <h3>FUEL — Future Skill Program (AWS Cloud Intern)</h3>
-                    <ul>
-                        <li>Completed intensive training on core AWS cloud services and cloud-native practices, including EC2, S3, IAM, and VPS environments.</li>
-                        <li>Gained hands-on experience deploying and managing scalable cloud infrastructure, secure storage, and access control mechanisms.</li>
-                        <li>Explored Amazon SageMaker for machine learning model deployment and strengthened understanding of CI/CD, monitoring, and infrastructure management.</li>
-                        <li>Developed practical skills in architecting secure, scalable, and efficient cloud-based applications.</li>
-                    </ul>
+        <!-- Work Experience -->
+        <section class="section blur-fade" id="experience">
+            <h2 class="section-heading">Work Experience</h2>
+            <div class="row-list">
+                <div class="row-card expandable open" role="button" tabindex="0" aria-expanded="true">
+                    <div class="row-header">
+                        <div class="row-avatar" aria-hidden="true">FD</div>
+                        <div class="row-info">
+                            <div class="row-title-line">
+                                <span class="row-title">Freelance Developer (Web &amp; AI)</span>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <span class="row-subtitle">Independent · Web &amp; Applied AI</span>
+                        </div>
+                        <span class="row-date">Aug 2026 - Nov 2026</span>
+                    </div>
+                    <div class="row-details">
+                        <ul>
+                            <li>Built and deployed responsive websites for a research think tank and small clients, handling frontend development, site structure, deployment workflows, and SEO, GEO (Generative Engine Optimization), and AEO (Answer Engine Optimization) to improve visibility across search engines and LLMs.</li>
+                            <li>Designed and built internal AI tools and workflow prototypes tailored to client operations, handling document parsing, structured prompt engineering, and LLM API integrations to automate repetitive tasks while iterating on output quality and reliability based on team feedback.</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="timeline-item fade-in-up delay-2">
-                    <div class="timeline-meta">Oct 2025 – Jan 2026 | Remote</div>
-                    <h3>Encrypta IN — Research & Development Intern</h3>
-                    <ul>
-                        <li>Architected a conversational FAQ chatbot using a RAG pipeline (LangChain + FAISS), achieving 90% accuracy across multi-source queries and processing 100+ queries/minute; deployed on AWS EC2 with S3.</li>
-                        <li>Engineered a high-performance FastAPI backend with async pipelines and WebSocket-based real-time communication, lowering request time by 65% and supporting 500+ concurrent users.</li>
-                        <li>Optimized retrieval pipelines (chunking, embeddings, reranking), improving answer relevance by 40% and increasing factual consistency.</li>
-                    </ul>
-                </div>
-                <div class="timeline-item fade-in-up delay-3">
-                    <div class="timeline-meta">Aug 2025 – Oct 2025 | Remote</div>
-                    <h3>Infosys Springboard — AI/ML Intern</h3>
-                    <ul>
-                        <li>Built a computer vision system for PCB defect detection and multiclass classification, recorded 94% classification accuracy spanning 6 categories.</li>
-                        <li>Developed a scalable preprocessing pipeline for 10,000+ images, applying augmentation and normalization using TensorFlow.</li>
-                        <li>Designed and deployed RESTful inference APIs (Flask) enabling real-time predictions with reduced latency by 60%.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
 
-        <!-- <section class="education" id="education">
-            <h2 class="section-title fade-in-up">Education</h2>
-            <div class="education-item fade-in-up delay-1">
-                <h3>B. Tech Information Technology</h3>
-                <p>Shri Vile Parle Kelavani Mandal's Institute of Technology, Dhule</p>
-                <div class="timeline-meta">Nov 2022 – June 2026 | CGPA: 7</div>
-            </div>
-        </section> -->
+                <div class="row-card expandable" role="button" tabindex="0" aria-expanded="false">
+                    <div class="row-header">
+                        <div class="row-avatar" aria-hidden="true">II</div>
+                        <div class="row-info">
+                            <div class="row-title-line">
+                                <span class="row-title">Infotech Incorporate</span>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <span class="row-subtitle">DevOps Intern</span>
+                        </div>
+                        <span class="row-date">Apr 2026 - Jul 2026</span>
+                    </div>
+                    <div class="row-details">
+                        <ul>
+                            <li>Supported production deployment and operations of web applications on Windows IIS and containerized workloads using Docker, managing application releases, server configurations, and infrastructure troubleshooting.</li>
+                            <li>Collaborated with development teams on Git version control and automated CI/CD pipelines with GitHub Actions to streamline builds and improve deployment consistency.</li>
+                            <li>Monitored application performance, server health, network bandwidth utilization, and system logs to improve observability and accelerate incident resolution.</li>
+                        </ul>
+                    </div>
+                </div>
 
-        <section class="work" id="work">
-            <h2 class="section-title fade-in-up">Key Projects</h2>
-            <div class="project-list">
-                <div class="project-card fade-in-up delay-1">
-                    <h3>Enterprise RAG Agent for Autonomous Business Document Generation</h3>
-                    <p>I built an autonomous LangGraph-based RAG agent that plans and generates business documents from uploaded files and natural language prompts. It uses Groq and Gemini with guardrails, Qdrant vector storage, and FastAPI plus Streamlit, and is deployed with automated CI/CD to Streamlit Community Cloud.</p>
-                    <div class="tags">
-                        <span>LangGraph</span><span>FastAPI</span><span>Streamlit</span><span>Qdrant</span><span>Groq</span><span>Gemini</span><span>GitHub Actions</span>
+                <div class="row-card expandable" role="button" tabindex="0" aria-expanded="false">
+                    <div class="row-header">
+                        <div class="row-avatar" aria-hidden="true">IS</div>
+                        <div class="row-info">
+                            <div class="row-title-line">
+                                <span class="row-title">Infosys Springboard</span>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <span class="row-subtitle">AI Engineer Intern</span>
+                        </div>
+                        <span class="row-date">Sep 2025 - Nov 2025</span>
                     </div>
-                </div>
-                <div class="project-card fade-in-up delay-4">
-                    <h3>Text-to-SQL Conversational Agent</h3>
-                    <p>Designed a stateful LangGraph pipeline with conditional edges for schema extraction, SQL generation, execution, and self-healing retry on query failure. Built a natural language interface over PostgreSQL enabling non-technical users to query relational data, reducing failure rate by 80% via autonomous feedback loops.</p>
-                    <div class="tags">
-                        <span>LangGraph</span><span>PostgreSQL</span><span>Python</span><span>Agentic AI</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-5">
-                    <h3>Financial Advisory Bot (RAG + GenAI)</h3>
-                    <p>Developed a personalized financial advisory assistant using RAG, handling 100+ user queries per session with context-aware responses. Integrated Groq API, user profiling, and vector retrieval pipelines, improving recommendation relevance by 40% and achieving 92.1% accuracy in intent classification.</p>
-                    <div class="tags">
-                        <span>RAG</span><span>GenAI</span><span>Groq API</span><span>FAISS</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-6">
-                    <h3>Swara – Misarticulation Detection</h3>
-                    <p>Built an ASR + NLP pipeline to detect speech misarticulation in children aged 2–12 years. Operationalized the system using Flask and Azure with OpenCV-based speech visualization, attaining 88.6% word-level prediction accuracy. (Copyright Registered: SW-18865/2024)</p>
-                    <div class="tags">
-                        <span>ASR</span><span>NLP</span><span>Azure</span><span>Flask</span><span>OpenCV</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-7">
-                    <h3>Plant Disease Detection System</h3>
-                    <p>Designed a complete CNN-based image classification model to identify potato disease with 92% accuracy across 3 disease classes. Trained model on 9,000+ images using TensorFlow, applying data augmentation to handle class imbalance. Delivered the model through a Flask API custom web interface, achieving less than 1s inference time and enabling scalable, real-time disease detection for field level usage.</p>
-                    <div class="tags">
-                        <span>CNN</span><span>TensorFlow</span><span>Flask</span><span>Computer Vision</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-8">
-                    <h3>Open Journal System (SaaS)</h3>
-                    <p>Developed a production-ready SaaS application for academic publishing. Architected a robust full-stack solution featuring role-based authentication (JWT) for authors, editors, and reviewers. Built custom dashboards and an enhanced peer-review submission workflow, backed by PostgreSQL and Drizzle ORM for reliable data persistence.</p>
-                    <div class="tags">
-                        <span>Next.js</span><span>PostgreSQL</span><span>Drizzle ORM</span><span>JWT</span><span>Full Stack</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-9">
-                    <h3>Multimodal ASD Screening Framework</h3>
-                    <p><strong>Final Year Major Project:</strong> Developed a probabilistic multimodal deep learning system for Autism Spectrum Disorder (ASD) screening. Integrated EEG, eye-tracking, and behavioral data using CNN-LSTM encoders and a Variational Autoencoder (VAE) for 64-dimensional shared latent representations. Incorporated SHAP and Grad-CAM to provide clinically interpretable explanations for predictions.</p>
-                    <div class="tags">
-                        <span>CNN-LSTM</span><span>VAE</span><span>SHAP</span><span>Grad-CAM</span><span>Multimodal AI</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-2">
-                    <h3>AWS Infrastructure Monitoring & Observability Platform</h3>
-                    <p>Built and deployed a Linux-based web application on AWS and implemented a monitoring and observability stack using EC2, CloudWatch, SNS, and Grafana. I configured alerting for CPU, memory, disk, network traffic, and instance health, centralized application and system logs with CloudWatch Logs, and wrote Bash scripts for service checks and automated operational tasks to detect incidents early.</p>
-                    <div class="tags">
-                        <span>AWS</span><span>EC2</span><span>CloudWatch</span><span>SNS</span><span>Grafana</span><span>Bash</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in-up delay-3">
-                    <h3>AWS Automated Backup & Log Archival System</h3>
-                    <p>I designed and implemented an automated backup solution on AWS using EC2, S3, IAM, and scheduled Bash scripts. The system compresses and archives logs and backups, securely uploads them to Amazon S3, and includes backup verification, recovery procedures, storage monitoring, and notifications to improve disaster recovery readiness and operational reliability.</p>
-                    <div class="tags">
-                        <span>AWS</span><span>EC2</span><span>S3</span><span>IAM</span><span>Bash</span><span>Backup Automation</span>
+                    <div class="row-details">
+                        <ul>
+                            <li>Built a computer vision system for PCB defect detection using EfficientNet-B4 and transfer learning, achieving 94% classification accuracy across six defect categories.</li>
+                            <li>Processed 10K+ industrial images using PyTorch and OpenCV, optimizing the inference pipeline to reduce model latency by 60%.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="skills" id="skills">
-            <h2 class="section-title fade-in-up">Technical Stack</h2>
-            <div class="skills-grid">
-                <div class="skill-category fade-in-up delay-1">
-                    <h3>AI / ML & Domains</h3>
-                    <p>Machine Learning, Deep Learning, Computer Vision, NLP, RAG Pipelines, LLM Integration, Prompt Engineering, Agent Orchestration</p>
-                </div>
-                <div class="skill-category fade-in-up delay-2">
-                    <h3>Frameworks & Libraries</h3>
-                    <p>PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, FAISS, Pinecone, Scikit-learn, NumPy, Pandas, OpenCV</p>
-                </div>
-                <div class="skill-category fade-in-up delay-3">
-                    <h3>Cloud, DevOps & MLOps</h3>
-                    <p>AWS (EC2, S3, Lambda, SageMaker), Docker, Kubernetes, Helm, Terraform, Ansible, GitHub Actions, GitLab CI / CI-CD pipelines, Jenkins, Argo CD, Kubeflow, MLflow, FastAPI, Flask, REST, WebSocket, Monitoring (Prometheus, Grafana)</p>
-                </div>
-                <div class="skill-category fade-in-up delay-4">
-                    <h3>Languages & Tools</h3>
-                    <p>Python, SQL, JS, HTML/CSS, PostgreSQL, Power BI, Next.js, Git, Groq API</p>
+        <!-- Education -->
+        <section class="section blur-fade" id="education">
+            <h2 class="section-heading">Education</h2>
+            <div class="row-list">
+                <div class="row-card">
+                    <div class="row-header">
+                        <div class="row-avatar" aria-hidden="true">SV</div>
+                        <div class="row-info">
+                            <div class="row-title-line">
+                                <span class="row-title">SVKM's Institute of Technology</span>
+                            </div>
+                            <span class="row-subtitle">B.Tech Information Technology</span>
+                        </div>
+                        <span class="row-date">2022 - 2026</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="certifications" id="certifications">
-            <h2 class="section-title fade-in-up">Certifications</h2>
-            <ul class="cert-list fade-in-up delay-1">
-                <li>AWS Cloud and services re/Start Graduate — <a href="https://www.credly.com/badges/400a1145-c6fe-4c89-afb7-b41a7442faae/linked_in?t=tg1iwa" target="_blank" rel="noopener noreferrer">Verify Badge</a></li>
-                <li>Oracle Cloud Infrastructure 2025 certified Data Science Professional — <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=71AF783A653D73E4C3F73768F8232A874759B124B278479CDDDE46C66F13E685" target="_blank" rel="noopener noreferrer">Verify Badge</a></li>
+        <!-- Skills -->
+        <section class="section section-centered blur-fade" id="skills">
+            <h2 class="section-heading centered">Skills</h2>
+            <p class="skills-subtitle">Technologies I work with</p>
+
+            <div class="marquee-stack">
+                <!-- Row 1: AI/ML & Post-Training -->
+                <div class="marquee-wrap">
+                    <div class="marquee-track">
+                        <div class="marquee-group">
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-3.1 0-4.9 1.4-4.9 3.6v2.2h4.9v.8H5.3C3.1 8.6 1.5 10.2 1.5 13s1.6 4.4 3.8 4.4h1.9v-2.4c0-2.1 1.7-3.8 3.9-3.8h4.7c1.8 0 3.2-1.4 3.2-3.2V5.6C19 3.4 15.1 2 12 2zm-2.3 2.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM12 22c3.1 0 4.9-1.4 4.9-3.6v-2.2H12v-.8h6.7c2.2 0 3.8-1.6 3.8-4.4s-1.6-4.4-3.8-4.4h-1.9V9c0 2.1-1.7 3.8-3.9 3.8H8.2C6.4 12.8 5 14.2 5 16v2.4C5 20.6 8.9 22 12 22zm2.3-2.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
+                                <span>Python</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2l1.6 1.6-5.2 5.2a5.5 5.5 0 1 0 7.8 0l-1.1-1.1 1.6-1.6 1.1 1.1a7.8 7.8 0 1 1-11 0L12 2.2zm3.7 2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+                                <span>PyTorch</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2L3 7.5v3.2l7-4v15.3l2.5-1.4V2zm1 0v18.6l2.5 1.4v-7.2l2.5 1.4v-2.8L16 10V7.2l5 2.9V7.5L13.5 2z"/></svg>
+                                <span>TensorFlow</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01"/><path d="M15.5 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
+                                <span>Hugging Face</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                <span>LangGraph</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8"/><path d="M13.2 7.2 17.8 15.8"/><path d="M7.5 18h9"/></svg>
+                                <span>CrewAI</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <span>OpenCV</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+                                <span>LoRA / PEFT</span>
+                            </div>
+                        </div>
+                        <div class="marquee-group" aria-hidden="true">
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-3.1 0-4.9 1.4-4.9 3.6v2.2h4.9v.8H5.3C3.1 8.6 1.5 10.2 1.5 13s1.6 4.4 3.8 4.4h1.9v-2.4c0-2.1 1.7-3.8 3.9-3.8h4.7c1.8 0 3.2-1.4 3.2-3.2V5.6C19 3.4 15.1 2 12 2zm-2.3 2.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM12 22c3.1 0 4.9-1.4 4.9-3.6v-2.2H12v-.8h6.7c2.2 0 3.8-1.6 3.8-4.4s-1.6-4.4-3.8-4.4h-1.9V9c0 2.1-1.7 3.8-3.9 3.8H8.2C6.4 12.8 5 14.2 5 16v2.4C5 20.6 8.9 22 12 22zm2.3-2.2a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
+                                <span>Python</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2l1.6 1.6-5.2 5.2a5.5 5.5 0 1 0 7.8 0l-1.1-1.1 1.6-1.6 1.1 1.1a7.8 7.8 0 1 1-11 0L12 2.2zm3.7 2.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+                                <span>PyTorch</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2L3 7.5v3.2l7-4v15.3l2.5-1.4V2zm1 0v18.6l2.5 1.4v-7.2l2.5 1.4v-2.8L16 10V7.2l5 2.9V7.5L13.5 2z"/></svg>
+                                <span>TensorFlow</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01"/><path d="M15.5 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
+                                <span>Hugging Face</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                <span>LangGraph</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8"/><path d="M13.2 7.2 17.8 15.8"/><path d="M7.5 18h9"/></svg>
+                                <span>CrewAI</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <span>OpenCV</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+                                <span>LoRA / PEFT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: AI Infra, Backend & Cloud -->
+                <div class="marquee-wrap">
+                    <div class="marquee-track reverse">
+                        <div class="marquee-group">
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-.8 4.5h5.2l-3.2 4.8h3.4L9.2 18.5l1.6-5.5H7.6l3.6-6.5z"/></svg>
+                                <span>FastAPI</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4a1.5 1.5 0 0 0 1.3-2.25L14 9.5V3"/></svg>
+                                <span>Flask</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 5h2.5v2.5H13V5zm-3 0h2.5v2.5H10V5zm-3 3h2.5v2.5H7V8zm3 0h2.5v2.5H10V8zm3 0h2.5v2.5H13V8zm3 0h2.5v2.5H16V8zm-12 3.5h15.5c.8 0 1.7-.4 2.2-1.1.4.8.4 2-.2 3-.8 1.4-2.2 2.3-4.1 2.5C15.8 18.2 13 19.5 9.5 19.5c-4.5 0-7.5-2.6-7.5-6.8 0-.4.1-.8.2-1.2H4z"/></svg>
+                                <span>Docker</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+                                <span>PostgreSQL</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+                                <span>Qdrant</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                                <span>AWS</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.2 14.3L9.3 8.8v7.4H7.8V7.8h1.8l5.8 7.3V7.8h1.5v8.5h-1.7z"/></svg>
+                                <span>Next.js</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                                <span>GitHub</span>
+                            </div>
+                        </div>
+                        <div class="marquee-group" aria-hidden="true">
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-.8 4.5h5.2l-3.2 4.8h3.4L9.2 18.5l1.6-5.5H7.6l3.6-6.5z"/></svg>
+                                <span>FastAPI</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.25h12.4a1.5 1.5 0 0 0 1.3-2.25L14 9.5V3"/></svg>
+                                <span>Flask</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 5h2.5v2.5H13V5zm-3 0h2.5v2.5H10V5zm-3 3h2.5v2.5H7V8zm3 0h2.5v2.5H10V8zm3 0h2.5v2.5H13V8zm3 0h2.5v2.5H16V8zm-12 3.5h15.5c.8 0 1.7-.4 2.2-1.1.4.8.4 2-.2 3-.8 1.4-2.2 2.3-4.1 2.5C15.8 18.2 13 19.5 9.5 19.5c-4.5 0-7.5-2.6-7.5-6.8 0-.4.1-.8.2-1.2H4z"/></svg>
+                                <span>Docker</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+                                <span>PostgreSQL</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+                                <span>Qdrant</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                                <span>AWS</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.2 14.3L9.3 8.8v7.4H7.8V7.8h1.8l5.8 7.3V7.8h1.5v8.5h-1.7z"/></svg>
+                                <span>Next.js</span>
+                            </div>
+                            <div class="skill-item">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                                <span>GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Core Competencies from Resume -->
+            <div class="skill-pills" aria-label="Additional technical skills">
+                <span>RAG &amp; Agentic AI</span>
+                <span>LangChain</span>
+                <span>LiteLLM</span>
+                <span>MCP</span>
+                <span>Pinecone</span>
+                <span>WebSockets</span>
+                <span>Pytest</span>
+                <span>Eval Harnesses</span>
+                <span>Guardrails</span>
+                <span>Logfire</span>
+                <span>SFT</span>
+                <span>Synthetic Datasets</span>
+                <span>Groq</span>
+                <span>SQL</span>
+                <span>Git</span>
+                <span>GitHub Actions</span>
+                <span>CI/CD</span>
+            </div>
+        </section>
+
+        <!-- Key Projects -->
+        <section class="section section-centered blur-fade" id="projects">
+            <div class="pill-badge">My Projects</div>
+            <h2 class="big-heading">Check out my latest work</h2>
+            <p class="section-lead">Focused on autonomous agentic RAG systems, LLM evaluation, and fine tuning compact models for production reliability.</p>
+
+            <div class="projects-grid">
+                <!-- 1. Enterprise RAG Agent -->
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3>Enterprise RAG Agent for Autonomous Business Document Generation</h3>
+                        <ul class="project-bullets">
+                            <li><strong>Impact:</strong> Automates business document creation from plain English prompts and uploaded company files (6 formats), cutting manual drafting while keeping content grounded in real data.</li>
+                            <li><strong>Tech:</strong> Autonomous LangGraph agent with LiteParse session isolated RAG, Qdrant vector search, unified Groq/Gemini gateway with prompt injection &amp; PII guardrails, Logfire tracing, and FastAPI + Next.js CI/CD on Vercel &amp; Render.</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span>LangGraph</span>
+                            <span>LiteParse</span>
+                            <span>FastAPI</span>
+                            <span>Next.js</span>
+                            <span>Qdrant</span>
+                            <span>Groq</span>
+                            <span>Gemini</span>
+                            <span>Logfire</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://erp-rag-agent.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            Live
+                        </a>
+                        <a href="https://github.com/prasadk2304" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                            Source
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2. JudgeLM SLM -->
+                <article class="project-card">
+                    <div class="project-content">
+                        <h3>JudgeLM SLM</h3>
+                        <ul class="project-bullets">
+                            <li><strong>Impact:</strong> Automates quality auditing for AI chatbots and agents at low compute cost, giving teams fast, consistent reliability checks aligned with human judgment.</li>
+                            <li><strong>Tech:</strong> LoRA/PEFT supervised fine tuning of google/gemma-3-270m-it on a 10K synthetic benchmark dataset (retrieval, reasoning, coding, safety) with rubric rationales and a human alignment bias validation pipeline.</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span>Gemma-3 270M</span>
+                            <span>LoRA / PEFT</span>
+                            <span>SFT</span>
+                            <span>Synthetic Data</span>
+                            <span>Eval Harness</span>
+                            <span>PyTorch</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/prasadk2304/JudgeSLM" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 3. Order-to-Cash (O2C) Graph-Based Query System -->
+                <article class="project-card project-card-wide">
+                    <div class="project-content">
+                        <h3>Order-to-Cash (O2C) Graph-Based Query System</h3>
+                        <ul class="project-bullets">
+                            <li><strong>Impact:</strong> Connects fragmented business records (partners, orders, deliveries, billing, and payments) into an interactive visual dashboard where teams can trace order lifecycles and ask plain English questions without writing database queries.</li>
+                            <li><strong>Tech:</strong> Automated .jsonl to Neo4j graph ingestion, a FastAPI + LangGraph/LangChain natural language to Cypher agent running local Ollama (llama3.2:1b) with read only intent guardrails blocking DELETE/MERGE, and a React + Vite + Cytoscape.js live graph explorer.</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span>Neo4j</span>
+                            <span>LangGraph</span>
+                            <span>LangChain</span>
+                            <span>FastAPI</span>
+                            <span>Ollama (llama3.2:1b)</span>
+                            <span>React</span>
+                            <span>Vite</span>
+                            <span>Cytoscape.js</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/prasadk2304/Graph-Based-Query-System" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Certification -->
+        <section class="section section-centered blur-fade" id="certifications">
+            <div class="pill-badge">Certification</div>
+
+            <ul class="milestone-timeline">
+                <li class="milestone-item">
+                    <div class="milestone-badge" aria-hidden="true">AWS</div>
+                    <div class="milestone-content">
+                        <span class="milestone-date">Amazon Web Services</span>
+                        <h3 class="milestone-title">AWS re/Start Graduate</h3>
+                        <p class="milestone-desc">Hands on cloud engineering program covering core AWS services (EC2, S3, Lambda, IAM), Linux, networking, automation, and cloud operations.</p>
+                        <div class="milestone-links">
+                            <a href="https://www.credly.com/badges/400a1145-c6fe-4c89-afb7-b41a7442faae/linked_in?t=tg1iwa" target="_blank" rel="noopener noreferrer" class="milestone-link">Verify Badge ↗</a>
+                        </div>
+                    </div>
+                </li>
             </ul>
         </section>
 
-        <section class="live-projects" id="live-projects">
-            <h2 class="section-title fade-in-up">Live Projects</h2>
-            <div class="project-list" style="grid-template-columns: 1fr;">
-                <a href="https://erp-rag-agent.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card fade-in-up delay-1" style="display: block;">
-                    <h3>Enterprise RAG Agent for Autonomous Business Document Generation ↗</h3>
-                    <p>Live demo of an autonomous agentic platform that plans and generates business documents from natural language requests, grounded in uploaded files and deployed with automated CI/CD.</p>
-                    <div class="tags" style="margin-top: 1.5rem;">
-                        <span>LangGraph</span><span>FastAPI</span><span>Streamlit</span><span>Qdrant</span><span>GitHub Actions</span>
-                    </div>
-                </a>
-                <a href="https://the-impressionist-inc-ojs.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card fade-in-up delay-2" style="display: block;">
-                    <h3>Open Journal System (SaaS) ↗</h3>
-                    <p>Production-ready SaaS for academic publishing with role-based auth, peer-review workflows, and administrative dashboards.</p>
-                    <div class="tags" style="margin-top: 1.5rem;">
-                        <span>Next.js</span><span>PostgreSQL</span><span>Drizzle ORM</span><span>SaaS</span><span>Vercel</span>
-                    </div>
-                </a>
-                <a href="https://48-mah-bn-ncc-dhule.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card fade-in-up delay-3" style="display: block;">
-                    <h3>48 Mah Battalion NCC Dhule ↗</h3>
-                    <p>Recognized as the official website for the 48 Maharashtra Battalion NCC Dhule. Architected and deployed a highly scalable, fast, and accessible digital presence for the battalion.</p>
-                    <div class="tags" style="margin-top: 1.5rem;">
-                        <span>Next.Js</span><span>Full Stack</span><span>Vercel</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <section class="contact" id="contact">
-            <h2 class="section-title fade-in-up">Let's Connect</h2>
-            <p class="fade-in-up delay-1">Seeking roles to deliver scalable, intelligent solutions.</p>
-            <a href="mailto:kumbharprasad23@gmail.com" class="contact-email fade-in-up delay-2">kumbharprasad23@gmail.com</a>
+        <!-- Contact -->
+        <section class="section section-centered contact-section blur-fade" id="contact">
+            <div class="pill-badge">Contact</div>
+            <h2 class="big-heading">Get in Touch</h2>
+            <p class="contact-text">
+                If you ever want to reach out, <a href="mailto:kumbharprasad23@gmail.com">shoot me an email</a>.<br>
+                I'm always around.
+            </p>
         </section>
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 Prasad Kumbhar. All rights reserved.</p>
-        <div class="social-links">
-            <a href="https://linkedin.com/in/prasad-kumbhar23/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/prasadk2304" target="_blank">GitHub</a>
-            <a href="mailto:kumbharprasad23@gmail.com">Email</a>
-        </div>
-        <a href="https://drive.google.com/file/d/1Bvtb_94svdi9Qbde8ObKuDc1z9KBqXbW/view" target="_blank" rel="noopener noreferrer" class="btn resume-btn">View Resume</a>
-    </footer>
-    <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+    <!-- Floating Bottom Dock -->
+    <nav class="dock" aria-label="Primary navigation">
+        <a href="index.html" class="dock-item active" data-tooltip="Home" aria-label="Home" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </a>
+        <a href="blog.html" class="dock-item" data-tooltip="Blog" aria-label="Blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+        </a>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <a href="https://github.com/prasadk2304" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/prasad-kumbhar23/" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="https://x.com/Heyprasaad" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="X" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="mailto:kumbharprasad23@gmail.com" class="dock-item" data-tooltip="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a href="assets/Prasad_Kumbhar_AI_Engineer.pdf" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="Resume" aria-label="Resume">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+        </a>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button type="button" id="themeToggle" class="dock-item" data-tooltip="Theme" aria-label="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+    </nav>
+
+    <!-- Photo Lightbox Modal -->
+    <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Prasad Namdev Kumbhar profile photo" aria-hidden="true">
+        <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <img src="assets/profile_prasad.jpeg" alt="Prasad Namdev Kumbhar" class="photo-modal-img">
+    </div>
 
     <script src="script.js"></script>
 </body>

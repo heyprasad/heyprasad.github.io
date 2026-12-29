@@ -1,100 +1,101 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Custom Cursor Logic
-    const cursor = document.querySelector('.cursor');
-    const follower = document.querySelector('.cursor-follower');
-    const links = document.querySelectorAll('a, .btn, .project-card, .back-to-top');
-
-    let mouseX = 0, mouseY = 0;
-    let followerX = 0, followerY = 0;
-
-    // Detect if device supports hover (disables custom cursor on mobile)
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
-    if (!isTouchDevice) {
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            
-            // Instantly move the dot
-            cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-        });
-
-        // Smoothly move the follower ring
-        const render = () => {
-            followerX += (mouseX - followerX) * 0.15;
-            followerY += (mouseY - followerY) * 0.15;
-            
-            follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0)`;
-            requestAnimationFrame(render);
+    // 0. Top scroll progress bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    if (scrollProgress) {
+        const updateScrollProgress = () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+            scrollProgress.style.transform = `scaleX(${progress})`;
         };
-        render();
 
-        // Cursor hover effects
-        links.forEach(link => {
-            link.addEventListener('mouseenter', () => {
-                follower.style.width = '60px';
-                follower.style.height = '60px';
-                follower.style.backgroundColor = 'rgba(0, 0, 0, 0.1)';
-                follower.style.borderColor = 'transparent';
-                cursor.style.backgroundColor = '#000';
+        updateScrollProgress();
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        window.addEventListener('resize', updateScrollProgress, { passive: true });
+    }
+
+    // 1. Blur-fade scroll reveal
+    const blurElements = document.querySelectorAll('.blur-fade');
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
             });
-            link.addEventListener('mouseleave', () => {
-                follower.style.width = '40px';
-                follower.style.height = '40px';
-                follower.style.backgroundColor = 'transparent';
-                follower.style.borderColor = 'rgba(0, 0, 0, 0.3)';
-                cursor.style.backgroundColor = 'var(--accent)';
-            });
+        },
+        { threshold: 0.08 }
+    );
+
+    blurElements.forEach((el, index) => {
+        el.style.transitionDelay = `${Math.min(index * 45, 220)}ms`;
+        observer.observe(el);
+    });
+
+    // 2. Expandable rows (Work Experience & Blog entries)
+    const expandableRows = document.querySelectorAll('.expandable');
+    expandableRows.forEach((row) => {
+        const toggle = () => {
+            const isOpen = row.classList.toggle('open');
+            row.setAttribute('aria-expanded', String(isOpen));
+        };
+
+        row.addEventListener('click', toggle);
+        row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    });
+
+    // 3. Profile photo lightbox modal
+    const avatarTrigger = document.getElementById('avatarTrigger');
+    const photoModal = document.getElementById('photoModal');
+    const photoModalClose = document.getElementById('photoModalClose');
+
+    if (avatarTrigger && photoModal) {
+        const openModal = () => {
+            photoModal.classList.add('open');
+            photoModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeModal = () => {
+            photoModal.classList.remove('open');
+            photoModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        avatarTrigger.addEventListener('click', openModal);
+        if (photoModalClose) {
+            photoModalClose.addEventListener('click', closeModal);
+        }
+        photoModal.addEventListener('click', (e) => {
+            if (e.target === photoModal) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && photoModal.classList.contains('open')) {
+                closeModal();
+            }
         });
     }
 
-    // Scroll Animation Observer
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Only animate once
+    // 4. Light / Dark theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
             }
-        });
-    }, observerOptions);
-
-    const animatedElements = document.querySelectorAll('.fade-in, .fade-in-up');
-    animatedElements.forEach(el => observer.observe(el));
-
-    // Navbar Blur Effect and Back to Top on Scroll
-    const navbar = document.querySelector('.navbar');
-    const backToTopBtn = document.getElementById('backToTop');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-            navbar.style.borderBottom = '1px solid rgba(0, 0, 0, 0.05)';
-            navbar.style.padding = '1.5rem 5%';
-        } else {
-            navbar.style.background = 'rgba(255, 255, 255, 0.9)';
-            navbar.style.borderBottom = 'none';
-            navbar.style.padding = '2rem 5%';
-        }
-
-        if (window.scrollY > 500) {
-            backToTopBtn.classList.add('visible');
-        } else {
-            backToTopBtn.classList.remove('visible');
-        }
-    });
-
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
         });
     }
 });
