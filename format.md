@@ -78,7 +78,7 @@ portfolio/
 10. **Floating Bottom Dock**: Fixed frosted-glass pill with tooltips and subtle hover magnification:
     - Internal links: `Home` (`index.html`, active highlight), `Blog` (`blog.html`)
     - Divider
-    - External links: `GitHub`, `LinkedIn`, `X`, `Email`, `Resume` (direct PDF)
+    - External links: `GitHub`, `LinkedIn`, `X`, `Medium`, `Email`, `Resume` (direct PDF)
     - Divider
     - `Theme Toggle` (Sun/Moon SVG swap, persisted via `localStorage` and applied pre-paint in `<head>` to prevent flash of wrong theme).
 
@@ -126,7 +126,7 @@ Create:
 9. **Floating Bottom Dock**: Fixed centered frosted-glass pill at the bottom of the screen with hover lift and tooltips:
    - `Home` (`index.html`) and `Blog` (`blog.html`) — highlight the active page icon in blue
    - Divider
-   - `GitHub`, `LinkedIn`, `X`, `Email`, `Resume` (linking directly to `assets/[resume].pdf`)
+   - `GitHub`, `LinkedIn`, `X`, `Medium`, `Email`, `Resume` (linking directly to `assets/[resume].pdf`)
    - Divider
    - Light/Dark Theme Toggle (Sun/Moon icons)
 
@@ -138,6 +138,6 @@ Create:
 - **Name**: [Full Name / First Name]
 - **Role / Tagline**: [One-line engineering positioning]
 - **Hobbies (for About)**: [Personal interests outside coding]
-- **Links**: GitHub `[URL]`, LinkedIn `[URL]`, X `[URL]`, Email `[Email]`
+- **Links**: GitHub `[URL]`, LinkedIn `[URL]`, X `[URL]`, Medium `[URL]`, Email `[Email]`
 - **Resume & Photo**: Attached / located at `assets/`
 ```

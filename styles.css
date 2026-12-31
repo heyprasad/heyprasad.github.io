@@ -628,11 +628,29 @@ a {
     gap: 2rem;
 }
 
+.blog-page-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
 .blog-page-heading {
     font-size: 1.65rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--text);
+}
+
+.blog-medium-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.18s ease;
+}
+
+.blog-medium-link:hover {
+    color: var(--accent-link);
 }
 
 .blog-entries {
