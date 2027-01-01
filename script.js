@@ -121,4 +121,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // 5. Mobile vertical bottom-right dock toggle
+    const dockShell = document.getElementById('dockShell');
+    const dockFab = document.getElementById('dockFab');
+
+    if (dockShell && dockFab) {
+        const setDockOpen = (open) => {
+            dockShell.classList.toggle('open', open);
+            dockFab.setAttribute('aria-expanded', String(open));
+            dockFab.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        };
+
+        dockFab.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setDockOpen(!dockShell.classList.contains('open'));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (dockShell.classList.contains('open') && !dockShell.contains(e.target)) {
+                setDockOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dockShell.classList.contains('open')) {
+                setDockOpen(false);
+            }
+        });
+    }
 });

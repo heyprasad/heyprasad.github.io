@@ -23,7 +23,7 @@ portfolio/
 
 ### Layout & Grid
 - **Column Width**: Centered narrow editorial container (`max-width: 720px`, `padding: 4.5rem 1.5rem 7.5rem`, `gap: 3.5rem` between sections).
-- **Navigation**: No top navbar. Uses a fixed frosted-glass **floating bottom dock** (`bottom: 1.25rem`, centered pill, `backdrop-filter: blur(14px)`).
+- **Navigation**: No top navbar. Uses a fixed frosted-glass **floating bottom dock** (`bottom: 1.25rem`, centered horizontal pill on desktop, `backdrop-filter: blur(14px)`). On mobile (`<= 640px`), it automatically collapses into a bottom-right circular toggle button (`46px × 46px`) that opens vertically upward into a sleek vertical pill on a single tap (closing on outside tap or `Esc`).
 - **Top Scroll Progress Bar**: Fixed `3px` line across the very top of the viewport using a smooth gradient (`#6366f1 → #a855f7 → #ec4899 → #f97316`), GPU-accelerated via `transform: scaleX(progress)` from `transform-origin: left`.
 
 ### Color Tokens (Light & Dark Mode)
@@ -123,7 +123,7 @@ Create:
    Include compact tech stack pills and icon buttons (`Live`, `GitHub` / `Source`) at the bottom of each card.
 7. **Certification**: Centered `Certification` pill badge directly above a left-bordered vertical timeline with circular monogram badge, issuer, title, short description, and `Verify Badge ↗` button (no extra big heading or filler subtitle).
 8. **Contact**: Centered `Contact` pill badge, `Get in Touch` heading, and concise copy with a single clickable blue `mailto:` link to my email (no phone number or extra links).
-9. **Floating Bottom Dock**: Fixed centered frosted-glass pill at the bottom of the screen with hover lift and tooltips:
+9. **Floating Bottom Dock**: Fixed centered frosted-glass horizontal pill on desktop (`> 640px`) with hover lift and tooltips; on mobile (`<= 640px`), collapses into a bottom-right circular FAB (`46px × 46px`) that opens vertically upward into a vertical pill on a single tap (with horizontal dividers, left-side tooltips, and click-outside / `Esc` dismissal):
    - `Home` (`index.html`) and `Blog` (`blog.html`) — highlight the active page icon in blue
    - Divider
    - `GitHub`, `LinkedIn`, `X`, `Medium`, `Email`, `Resume` (linking directly to `assets/[resume].pdf`)
